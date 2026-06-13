@@ -1,0 +1,78 @@
+/* Contenedor fijo en el fondo */
+.frutiger-bubble-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Se queda detrás de toda tu interfaz */
+  overflow: hidden;
+  pointer-events: none; /* Evita que las burbujas bloqueen los clics en los botones */
+}
+
+/* Base de la burbuja estilo gel/cristal */
+.bub {
+  position: absolute;
+  bottom: -150px;
+  width: 90px;  /* Tamaño base un poco más escalado */
+  height: 90px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 4px -4px 10px rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+}
+
+/* Brillo reflejo superior dinámico */
+.bub::before {
+  position: absolute;
+  content: "";
+  background-color: rgba(255, 255, 255, 0.8);
+  width: 20%;
+  height: 20%;
+  border-radius: 50%;
+  top: 15%;
+  right: 15%;
+  box-shadow: 0px 0px 8px #ffffff;
+}
+
+/* Variaciones de posición, tamaño y velocidad para romper la simetría */
+.bub.a { left: 7%;   width: 110px; height: 110px; animation: bubble2 12s ease-in 1s infinite; }
+.bub.b { left: 18%;  width: 60px;  height: 60px;  animation: bubble 9s ease-in 3s infinite; }
+.bub.c { left: 28%;  width: 130px; height: 130px; animation: bubble 16s ease-in 0s infinite; }
+.bub.d { left: 42%;  width: 75px;  height: 75px;  animation: bubble 11s ease-in 5s infinite; }
+.bub.e { left: 55%;  width: 100px; height: 100px; animation: bubble2 14s ease-in 2s infinite; }
+.bub.f { left: 68%;  width: 50px;  height: 50px;  animation: bubble 8s ease-in 7s infinite; }
+.bub.g { left: 78%;  width: 120px; height: 120px; animation: bubble 15s ease-in 1s infinite; }
+.bub.h { left: 90%;  width: 85px;  height: 85px;  animation: bubble2 10s ease-in 4s infinite; }
+.bub.i { left: 23%;  width: 95px;  height: 95px;  animation: bubble2 13s ease-in 6s infinite; }
+.bub.j { left: 51%;  width: 55px;  height: 55px;  animation: bubble 9s ease-in 2s infinite; }
+.bub.k { left: 85%;  width: 105px; height: 105px; animation: bubble 12s ease-in 8s infinite; }
+
+/* Animaciones fluidas que recorren toda la pantalla */
+@keyframes bubble {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translateY(-115vh) translateX(70px);
+    opacity: 0;
+  }
+}
+
+@keyframes bubble2 {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translateY(-115vh) translateX(-70px);
+    opacity: 0;
+  }
+}

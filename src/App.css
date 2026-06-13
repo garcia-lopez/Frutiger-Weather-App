@@ -1,0 +1,329 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;  
+  background: linear-gradient(135deg, #0072ff 0%, #00c6ff 50%, #76b852 100%);
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Muy Windows Vista */
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+
+
+.frutiger-card {
+  width: 90%;
+  max-width: 450px;
+  margin: 20px auto;
+  border-radius: 20px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  /* 1. Fondo corregido: Menos blanco, más color de cristal traslúcido */
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.25) 0%,   /* Reducimos la opacidad del blanco base */
+    rgba(0, 180, 219, 0.15) 50%,    /* Inyectamos un toque cian en el medio */
+    rgba(0, 131, 176, 0.25) 100%    /* Base azulada traslúcida */
+  );
+  backdrop-filter: blur(16px);       /* Aumentamos el blur para que el fondo de la app rompa el blanco */
+  -webkit-backdrop-filter: blur(16px);
+
+  /* 2. El Borde 3D definido */
+  border: 4px solid #2a73b3; 
+  
+  /* 3. Ajustamos las sombras internas para oscurecer las zonas vacías */
+  box-shadow: 
+    inset 0 4px 10px rgba(255, 255, 255, 0.5),
+    inset 4px 0 10px rgba(255, 255, 255, 0.3),
+    inset 0 -12px 25px rgba(0, 40, 95, 0.7),  /* Sombra inferior más densa para dar contraste */
+    inset -12px 0 25px rgba(0, 40, 95, 0.5),
+    0 15px 35px 0 rgba(0, 32, 96, 0.4);
+
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 4. RECORTE CRUCIAL DEL REFLEJO BLANCO (El ::after) */
+.frutiger-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Bajamos el alto del reflejo al 45% para que no invada el centro de la tarjeta */
+  height: 45%; 
+  
+  /* Un degradado blanco mucho más corto y definido en el corte */
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.6) 0%, 
+    rgba(255, 255, 255, 0.2) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  
+  /* Ajustamos la curva para que simule una burbuja o lente superior */
+  border-radius: 0 0 50% 50% / 0 0 20% 20%;
+  
+  z-index: -1;
+  pointer-events: none;
+}
+.city-item {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease-in-out;
+
+  /* 🛑 CONFIGURACIÓN DE CONTRASTE PARA LAS LETRAS 🛑 */
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;             /* 1. Subimos a un "Bold" fuerte para dar más cuerpo a la letra */
+  color: #ffffff;
+  
+  /* 2. El truco maestro: Múltiples capas de sombras oscuras (Efecto Contorno/Aero Glow) */
+  text-shadow: 
+    1px 1px 2px rgba(0, 32, 96, 0.8),    /* Sombra dura para definir bordes */
+    0px 0px 8px rgba(0, 20, 60, 0.9);    /* Aura oscura difuminada para despegarlo del blanco */
+}
+/* Eliminamos la línea del último elemento de la lista para que no choque con el borde */
+.city-item:last-child {
+  border-bottom: none;
+}
+
+/* 3. El Efecto Hover Mágico: Brillo de Gelatina Líquida */
+.city-item:hover {
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.4) 0%, 
+    rgba(0, 210, 255, 0.3) 50%, 
+    rgba(0, 140, 255, 0.4) 100%
+  );
+  border-radius: 8px;
+  box-shadow: 
+    0 4px 12px rgba(0, 198, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: scale(1.02);
+  z-index: 2;
+  position: relative;
+
+  /* Al pasar el mouse, el texto se vuelve un azul oscuro profundo súper nítido */
+  color: #002b5c;
+  text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5); /* Sombra clara invertida */
+}
+.frutiger-button {
+
+  width: max-content;           
+  min-width: 120px;             
+  box-sizing: border-box;
+  padding: 10px 24px;         
+  margin: 10px auto;
+  
+  /* 2. Tipografía legible sobre brillo */
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  
+  /* 3. Base de Vidrio Translúcido Azul/Cian */
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.6) 0%,   /* Reflejo brillante superior */
+    rgba(0, 198, 255, 0.4) 49%,    /* Cuerpo translúcido */
+    rgba(0, 114, 255, 0.5) 50%,    /* Cambio de tono base */
+    rgba(0, 83, 176, 0.6) 100%     /* Base más oscura para dar volumen */
+  );
+  
+  /* 4. Bordes y Suavizado (Efecto Lente) */
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50px; /* Forma de píldora/cápsula hiper-redondeada */
+  cursor: pointer;
+  
+  /* 5. Efecto de desenfoque de fondo (Glassmorphism) */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  
+  /* 6. Sombras de Profundidad y Brillo Interno */
+  box-shadow: 
+    0 4px 12px rgba(0, 32, 96, 0.3),            /* Sombra proyectada */
+    inset 0 -3px 6px rgba(0, 0, 0, 0.2),         /* Sombra interna inferior */
+    inset 0 3px 6px rgba(255, 255, 255, 0.6);    /* Brillo interno superior */
+    
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animación tipo rebote elástico */
+}
+
+/* --- ESTADOS DEL BOTÓN --- */
+
+/* Al pasar el mouse (Hover) */
+.frutiger-button:hover {
+  transform: scale(1.02) translateY(-1px);
+  
+  /* El botón se ilumina intensamente */
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.7) 0%, 
+    rgba(0, 210, 255, 0.5) 49%, 
+    rgba(0, 140, 255, 0.6) 50%, 
+    rgba(0, 100, 200, 0.7) 100%
+  );
+  
+  /* Brillo exterior (Glow) */
+  box-shadow: 
+    0 0 15px rgba(0, 198, 255, 0.6), 
+    inset 0 -3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Al hacer click (Active) */
+.frutiger-button:active {
+  transform: scale(0.98) translateY(1px);
+  
+  /* Invierte sutilmente las sombras para dar el efecto de que se "hunde" */
+  box-shadow: 
+    0 2px 5px rgba(0, 32, 96, 0.4), 
+    inset 0 3px 5px rgba(0, 0, 0, 0.4);
+    
+  /* Se vuelve ligeramente más oscuro al presionarse */
+  filter: brightness(0.9);
+}
+
+/* Estado de foco para accesibilidad (Cuando se navega con teclado) */
+.frutiger-button:focus-visible {
+  outline: none;
+  border-color: #00ffcc; /* Un verde agua brillante de selección */
+  box-shadow: 0 0 10px #00ffcc;
+}
+
+/* 1. Contenedor del Formulario */
+.frutiger-form {
+  display: flex;
+  flex-direction: column;   /* Apila el input y el botón verticalmente */
+  align-items: center;      /* Centra ambos elementos horizontalmente */
+  width: 100%;              /* Se adapta al tamaño del results-container */
+  gap: 12px;                /* Separa elegantemente el input del botón */
+  margin: 15px 0;
+}
+
+/* 2. La Barra de Búsqueda de Vidrio (Input) */
+.frutiger-input {
+  width: 100%;
+  max-width: 350px;         /* Ajuste para que se vea estilizado dentro de la tarjeta */
+  box-sizing: border-box;
+  padding: 12px 20px;
+  
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #004488;           /* Un azul oscuro elegante para el texto que escribe el usuario */
+  
+  /* Base de vidrio súper translúcido con un tinte blanco/celeste */
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.8) 0%, 
+    rgba(240, 248, 255, 0.5) 100%
+  );
+  
+  /* Borde cristalino definido */
+  border: 2px solid rgba(52, 129, 196, 0.6);
+  border-radius: 50px;      /* Forma de cápsula perfecta */
+  outline: none;            /* Quitamos el borde feo por defecto del navegador */
+  
+  /* Efecto Glassmorphism sutil para el fondo */
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  
+  /* Sombras 3D: Sombra interior arriba para dar profundidad (inset) y exterior suave */
+  box-shadow: 
+    inset 0 2px 5px rgba(0, 0, 0, 0.15),
+    0 4px 10px rgba(0, 32, 96, 0.15);
+    
+  transition: all 0.25s ease-in-out;
+}
+
+/* Estilo para el texto de sugerencia (Placeholder) */
+.frutiger-input::placeholder {
+  color: rgba(0, 83, 176, 0.5); /* Azul translúcido nostálgico */
+  font-style: italic;
+}
+
+/* 3. Cuando el usuario hace clic para escribir (Focus) */
+.frutiger-input:focus {
+  border-color: #00c6ff;     /* Cambia a un azul cian brillante de selección */
+  background: rgba(255, 255, 255, 0.95); /* Se vuelve más sólido para leer mejor */
+  
+  /* Aura resplandeciente (Glow effect) típica de Windows Aero */
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 15px rgba(0, 198, 255, 0.6);
+  
+  transform: scale(1.01);    /* Un levísimo pulso de expansión */
+}
+
+.weather-info {
+  text-align: left;
+  margin: 20px 0;
+}
+
+/*Diseño de titulos*/
+.frutiger-title-main {
+  /* 1. Forzamos fuentes con curvas súper redondeadas e infantiles de los 2000 */
+  font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  text-transform: lowercase; /* Forzamos minúsculas para que tenga esa vibra informal de MSN */
+  letter-spacing: -3px;       /* ¡CLAVE! Juntamos las letras para que casi se fusionen como en tu imagen */
+  
+  /* 2. El color de relleno de la letra (Blanco cristal) */
+  color: #ffffff;
+  
+  /* 3. EL TRUCO MAESTRO: El borde grueso blanco que envuelve a la burbuja */
+  -webkit-text-stroke: 2px #ffffff;
+  
+  /* 4. Sombras tridimensionales densas para dar el relieve azul/oscuro de fondo */
+  text-shadow: 
+    /* El relieve azul brillante que bordea el contorno blanco */
+    0px 2px 0px #2196f3,
+    0px 3px 0px #1976d2,
+    0px 4px 0px #0d47a1,
+    /* La sombra de caída oscura e iluminada (Glow) */
+    0px 6px 10px rgba(0, 20, 60, 0.8),
+    0px 0px 15px rgba(255, 255, 255, 0.5);
+    
+  margin-bottom: 12px;
+}
+
+.frutiger-title-sub {
+  /* 1. Tipografía redondeada y compacta */
+  font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.7rem;          
+  font-weight: 800;           
+  text-transform: lowercase;   
+  letter-spacing: -1.2px;     /* Juntitas pero legibles */
+  
+  /* 2. Color Blanco Sólido Limpio */
+  background: none;
+  color: #ffffff;
+
+  /* 3. EXTRUSIÓN AZUL PURA (Eliminamos el contorno blanco invasivo) */
+  /* Pintamos el relieve de plástico azul directo en los bordes y hacia abajo */
+  text-shadow:
+     1px  1px 0px #1366b9,
+    -1px  1px 0px #1366b9,
+     1px -1px 0px #1366b9,
+    -1px -1px 0px #1366b9,   /* Estos 4 sellan los lados con azul oscuro */
+     0px  2px 0px #0d4b8a,   /* Extrusión hacia abajo más profunda */
+     0px  3px 0px #083361,
+     0px  5px 7px rgba(0, 20, 50, 0.5); /* Sombra de caída para flotar */
+
+  margin-top: 5px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
